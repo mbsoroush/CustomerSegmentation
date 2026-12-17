@@ -1,4 +1,4 @@
-# 🛍️ Customer Segmentation
+# Customer Segmentation
 
 Customer segmentation groups customers into distinct segments based on shared behavior and spending habits, so a business can target each group with the right strategy. This project segments **8,949 credit card customers** with **unsupervised machine learning**. It compares five clustering algorithms, picks the number of clusters with several methods, scores each result with two cluster-quality metrics, and interprets the final segments.
 
@@ -7,9 +7,9 @@ Customer segmentation groups customers into distinct segments based on shared be
 ![scikit-learn](https://img.shields.io/badge/Library-scikit--learn-F7931E?style=flat-square)
 ![Task](https://img.shields.io/badge/Task-Clustering-6A5ACD?style=flat-square)
 
-## 📦 Dataset
+## Dataset
 
-👉 [Customer Data on Kaggle](https://www.kaggle.com/datasets/mbsoroush/customer-data) (`Customer_Data.csv`)
+[Customer Data on Kaggle](https://www.kaggle.com/datasets/mbsoroush/customer-data) (`Customer_Data.csv`)
 
 **8,950 customers × 18 columns** with no missing values except one `CREDIT_LIMIT` and 313 `MINIMUM_PAYMENTS` entries.
 
@@ -22,7 +22,7 @@ Customer segmentation groups customers into distinct segments based on shared be
 | **Account** | `CREDIT_LIMIT`, `TENURE` |
 | **Identifier** | `CUST_ID` (dropped before modeling) |
 
-## 🔄 Workflow
+## Workflow
 
 1. **Cleaning:** drop the one row with a missing `CREDIT_LIMIT`, fill the 313 missing `MINIMUM_PAYMENTS` with the median, and drop `CUST_ID` (leaves 8,949 rows × 17 features).
 2. **Outlier analysis:** box plots, the IQR rule, and z-scores; an IQR-capped copy of the data is also prepared.
@@ -33,7 +33,7 @@ Customer segmentation groups customers into distinct segments based on shared be
 7. **Interpretation:** cluster centroids converted back to the original scale and cluster sizes compared across models.
 8. **Validation:** classifiers are trained to predict the K-Means cluster from the raw features, to check that the segments are well defined.
 
-## 📊 Results
+## Results
 
 | Model | Clusters | Silhouette | Calinski-Harabasz | Cluster sizes |
 |-------|:--------:|:----------:|:-----------------:|---------------|
@@ -48,7 +48,7 @@ Customer segmentation groups customers into distinct segments based on shared be
 
 **K-Means with k = 3** gave the best balance of cluster separation and usable segments, so it is the main model.
 
-### 🧩 The three K-Means segments
+### The three K-Means segments
 
 Average values per segment, in the original (unscaled) units:
 
@@ -69,7 +69,7 @@ Average values per segment, in the original (unscaled) units:
 
 These segment labels are interpretations of the centroids, so adapt them to your own reading.
 
-### 🌲 Segment validation
+### Segment validation
 
 Five classifiers were trained to predict the K-Means cluster from the raw features (80/20 split). High accuracy shows the segments are clearly defined in the data:
 
@@ -77,11 +77,11 @@ Five classifiers were trained to predict the K-Means cluster from the raw featur
 |:---:|:---:|:---:|:---:|:---:|
 | 0.965 | 0.938 | 0.957 | 0.970 | **0.975** |
 
-## 💡 Conclusion
+## Conclusion
 
 K-Means and Mini-Batch K-Means produced the most distinct segments (3 clusters), Hierarchical and Gaussian Mixture settled on 2, and DBSCAN mainly isolated outliers in a single dense cluster.
 
-## 📁 Repository Structure
+## Repository Structure
 
 ```
 CustomerSegmentation/
@@ -89,7 +89,7 @@ CustomerSegmentation/
 └── README.md
 ```
 
-## 🚀 Getting Started
+## Getting Started
 
 > **Note:** the notebook is large (about 26 MB because of its embedded plots), so it is stored with **Git LFS**. Install [Git LFS](https://git-lfs.com) *before* cloning, otherwise you will get a tiny pointer file instead of the notebook. GitHub's **Download ZIP** button does not include LFS files.
 
@@ -112,7 +112,7 @@ CustomerSegmentation/
    ```
 5. Run the cells in order. Avoid running the pair-plot cell on a slow machine, since it draws all 17 features against each other.
 
-## 🎯 Learning Objectives
+## Learning Objectives
 
 - Practice an end-to-end unsupervised learning workflow
 - Compare centroid-based, hierarchical, model-based, and density-based clustering
