@@ -119,3 +119,7 @@ CustomerSegmentation/
 - Choose the number of clusters with elbow, Silhouette, and Calinski-Harabasz methods
 - Interpret clusters as actionable customer segments
 - Understand the limits of cluster-quality metrics, such as why DBSCAN's scores look high
+
+## License
+
+This project is licensed under the GNU Affero General Public License v3.0 (AGPL-3.0). See the [LICENSE](LICENSE) file for details.
